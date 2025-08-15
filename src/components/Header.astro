@@ -1,0 +1,51 @@
+---
+// src/components/Header.astro
+import MobileNav from './MobileNav.astro';
+
+const navLinks = [
+  { href: "/layanan", text: "Layanan" },
+  { href: "/cara-kerja", text: "Cara Kerja" },
+  { href: "/estimasi", text: "Estimasi" },
+  { href: "/driver", text: "Driver" },
+  { href: "/blog", text: "Blog" },
+  { href: "/bantuan", text: "Bantuan" },
+];
+---
+
+<header id="main-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <div class="flex-shrink-0">
+        <a href="/" class="text-2xl font-bold text-dark hover:text-secondary transition-colors">
+          Indoplangsir
+        </a>
+      </div>
+
+      <nav class="hidden md:flex md:space-x-8">
+        {navLinks.map(link => (
+          <a href={link.href} class="text-base font-medium text-gray-700 hover:text-secondary">
+            {link.text}
+          </a>
+        ))}
+      </nav>
+
+      <div class="hidden md:flex items-center space-x-4">
+        <a href="/masuk" class="text-base font-medium text-gray-700 hover:text-secondary">
+          Masuk
+        </a>
+        <a href="/buat-order" class="inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-primary hover:bg-primary-hover">
+          Buat Order
+        </a>
+      </div>
+
+      <div class="md:hidden flex items-center gap-x-2">
+        <a href="/buat-order" class="inline-flex items-center justify-center px-3 py-1.5 border border-transparent rounded-md text-sm font-medium text-white bg-primary hover:bg-primary-hover">
+          Buat Order
+        </a>
+        <MobileNav navLinks={navLinks} />
+      </div>
+
+    </div>
+  </div>
+</header>

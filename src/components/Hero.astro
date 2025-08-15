@@ -1,0 +1,32 @@
+---
+// src/components/Hero.astro
+import EstimatorIsland from './EstimatorIsland.astro';
+---
+<section class="relative -mt-16 bg-gradient-to-r from-primary to-secondary text-white">
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 md:pt-36 md:pb-28">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <div class="text-center md:text-left">
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white">
+          Angkut cepat, harga tepat.
+        </h1>
+        <p class="mt-4 text-lg text-white/90">
+          Estimasi instan, pembayaran aman, lacak real-time. Ribuan driver siap jemput barang Anda hari ini.
+        </p>
+        <p class="mt-2 text-sm text-white/70">
+          Mulai dari 75rb untuk rute dalam kota.
+        </p>
+      </div>
+      
+      <div>
+        <EstimatorIsland client:load />
+      </div>
+
+    </div>
+  </div>
+
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-16 h-8" style="clip-path: polygon(50% 100%, 0 0, 100% 0);">
+    <div class="w-full h-full bg-white"></div>
+  </div>
+</section>

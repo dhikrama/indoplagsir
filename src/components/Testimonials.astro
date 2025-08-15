@@ -1,0 +1,52 @@
+---
+// src/components/Testimonials.astro
+
+const stats = [
+  { value: '5.000+', label: 'Order Selesai' },
+  { value: '< 60 Menit', label: 'SLA Jemput' },
+  { value: '4.8/5', label: 'Rating Mitra Driver' },
+]
+---
+
+<section class="bg-white py-20 sm:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-16 lg:gap-8 items-center">
+
+      <blockquote class="lg:col-span-2 text-center lg:text-left">
+        <svg class="h-12 w-12 mx-auto lg:mx-0 text-gray-200" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.896 3.456-8.352 9.12-8.352 15.36 0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L25.864 4z" />
+        </svg>
+        <p class="mt-6 text-2xl font-medium text-dark">
+          "Prosesnya cepat dan mudah banget. Pesan truk untuk pindahan, driver datang tepat waktu dan sangat membantu. Harganya juga transparan dari awal. Sangat direkomendasikan!"
+        </p>
+        <footer class="mt-8">
+          <div class="flex items-center justify-center lg:justify-start">
+            <div class="flex-shrink-0">
+              <img class="h-12 w-12 rounded-full" src="https://i.pravatar.cc/48?u=sari-umkm" alt="Foto Sari">
+            </div>
+            <div class="ml-4">
+              <div class="text-base font-medium text-dark">Sari Wulandari</div>
+              <div class="text-base text-gray-500">Pemilik UMKM Makanan Ringan</div>
+            </div>
+          </div>
+        </footer>
+      </blockquote>
+
+      <div class="w-full">
+        <dl class="grid grid-cols-1 gap-y-10 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-0 lg:flex lg:flex-col lg:gap-y-10">
+          {stats.map(stat => (
+            <div class="text-center">
+              <dt class="order-2 mt-2 text-lg leading-6 font-medium text-gray-500">
+                {stat.label}
+              </dt>
+              <dd class="order-1 text-4xl font-bold tracking-tight text-secondary">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+    </div>
+  </div>
+</section>

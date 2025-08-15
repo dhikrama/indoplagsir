@@ -1,0 +1,28 @@
+---
+// src/pages/index.astro
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import TrustBar from "../components/TrustBar.astro";
+import Steps from "../components/Steps.astro";
+import TruckGrid from "../components/TruckGrid.astro";
+import Benefits from "../components/Benefits.astro";
+import Testimonials from "../components/Testimonials.astro";
+import DriverCTA from "../components/DriverCTA.astro";
+import FAQ from "../components/FAQ.astro";
+import PromoCTA from "../components/PromoCTA.astro";
+---
+
+<Layout
+	title="Indoplangsir — Jasa Angkut Truk: Estimasi Instan, Lacak Real-time"
+	description="Jasa angkut dan sewa truk untuk pindahan atau kirim barang besar. Dapatkan estimasi harga instan, pembayaran aman, dan lacak pengiriman secara real-time."
+>
+	<Hero />
+	<TrustBar />
+	<PromoCTA />
+	<Steps />
+	<TruckGrid />
+	<Benefits />
+	<Testimonials />
+	<DriverCTA />
+	<FAQ />
+</Layout>

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  /* Kita mendefinisikan warna kustom sebagai CSS variables di sini.
+    Tailwind v4 akan secara otomatis membuat utility class dari variabel ini.
+    Contoh: --color-primary akan menjadi bg-primary, text-primary, dll.
+  */
+  --color-primary: #E11D48;
+  --color-primary-hover: #BE123C;
+
+  --color-secondary: #1F6FEB;
+  --color-secondary-hover: #1B4EA0;
+
+  --color-gray-50: #F9FAFB;
+  --color-gray-100: #F3F4F6;
+  --color-gray-700: #374151;
+
+  --color-dark: #111827;
+}

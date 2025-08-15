@@ -1,0 +1,105 @@
+---
+// src/components/Steps.astro
+const steps = [
+  {
+    title: "1. Isi Kebutuhan Anda",
+    description: "Informasikan detail penjemputan, tujuan, dan jenis muatan barang Anda.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+          </svg>`
+  },
+  {
+    title: "2. Tunggu Penawaran",
+    description: "Dapatkan hingga beberapa penawaran dari driver terverifikasi yang siap berangkat.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>`
+  },
+  {
+    title: "3. Pilih yang Terbaik",
+    description: "Bandingkan harga, rating, dan profil driver, lalu pilih yang paling sesuai untuk Anda.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.5-2.962a3.75 3.75 0 015.25 0L14.25 18.75m0 0v-3.375c0-.621-.503-1.125-1.125-1.125H12.125c-.621 0-1.125.504-1.125 1.125v3.375m0 0a3.75 3.75 0 01-7.5 0v-3.375c0-.621.504-1.125 1.125-1.125h.625c.621 0 1.125.504 1.125 1.125v3.375a3.75 3.75 0 01-7.5 0v-3.375c0-.621.504-1.125 1.125-1.125h.625c.621 0 1.125.504 1.125 1.125v3.375" />
+          </svg>`
+  }
+];
+
+const benefits = [
+  "Respon cepat dari ribuan Mitra Driver kami",
+  "Bantuan pengecekan progres pengiriman",
+  "Asuransi untuk keamanan muatan Anda"
+];
+---
+
+<section class="bg-gray-50 py-20 sm:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <div class="relative">
+        <div aria-hidden="true" class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 hidden lg:block">
+          <svg class="w-24 h-24 text-gray-300" fill="none" viewBox="0 0 100 100" stroke-width="2" stroke="currentColor">
+            <path d="M10 50 Q 50 10, 90 50" stroke-dasharray="5 5"/>
+          </svg>
+        </div>
+        <div aria-hidden="true" class="absolute top-2/3 left-1/2 -translate-x-1/2 -translate-y-1/2 hidden lg:block">
+          <svg class="w-24 h-24 text-gray-300" fill="none" viewBox="0 0 100 100" stroke-width="2" stroke="currentColor">
+            <path d="M10 50 Q 50 90, 90 50" stroke-dasharray="5 5"/>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 relative">
+          <div class="md:col-span-1">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-secondary/10 text-secondary">
+                <Fragment set:html={steps[0].icon} />
+              </div>
+              <h3 class="text-lg font-semibold text-dark">{steps[0].title}</h3>
+            </div>
+            <p class="mt-4 text-base text-gray-700">{steps[0].description}</p>
+          </div>
+
+          <div class="md:col-span-1">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-secondary/10 text-secondary">
+                <Fragment set:html={steps[1].icon} />
+              </div>
+              <h3 class="text-lg font-semibold text-dark">{steps[1].title}</h3>
+            </div>
+            <p class="mt-4 text-base text-gray-700">{steps[1].description}</p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col items-center text-center mt-8">
+            <div class="flex items-center space-x-4">
+              <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-secondary/10 text-secondary">
+                <Fragment set:html={steps[2].icon} />
+              </div>
+              <h3 class="text-lg font-semibold text-dark">{steps[2].title}</h3>
+            </div>
+            <p class="mt-4 text-base text-gray-700 max-w-sm">{steps[2].description}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center lg:text-left">
+        <h2 class="text-3xl font-bold tracking-tight text-dark sm:text-4xl">
+          Lebih dari 1000+ customer telah menggunakan Indoplangsir
+        </h2>
+        <ul class="mt-8 space-y-4 text-lg text-gray-700">
+          {benefits.map(benefit => (
+            <li class="flex items-center justify-center lg:justify-start">
+              <svg class="flex-shrink-0 h-6 w-6 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="ml-3">{benefit}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-10">
+          <a href="/buat-order" class="inline-block px-8 py-3 rounded-md shadow-sm font-medium text-white bg-primary hover:bg-primary-hover">
+            Pesan Jasa Angkut
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

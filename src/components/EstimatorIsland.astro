@@ -1,0 +1,67 @@
+---
+// src/components/EstimatorIsland.astro
+---
+<div id="estimator-form-container" class="bg-white p-6 rounded-lg shadow-xl">
+  <form id="estimator-form" class="space-y-4">
+
+    <div>
+      <label for="pickup" class="block text-sm font-medium text-gray-700">Lokasi Jemput</label>
+      <input type="text" id="pickup" name="pickup" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-secondary focus:border-secondary" placeholder="Contoh: Stasiun Gambir, Jakarta">
+    </div>
+
+    <div>
+      <label for="dropoff" class="block text-sm font-medium text-gray-700">Lokasi Antar</label>
+      <input type="text" id="dropoff" name="dropoff" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-secondary focus:border-secondary" placeholder="Contoh: Paris Van Java, Bandung">
+    </div>
+
+    <div>
+      <label for="truck-type" class="block text-sm font-medium text-gray-700">Tipe Truk</label>
+      <select id="truck-type" name="truck-type" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-secondary focus:border-secondary rounded-md">
+        <option>Pickup</option>
+        <option>CDE (Engkel)</option>
+        <option>CDD (Double)</option>
+        <option>Fuso</option>
+      </select>
+    </div>
+
+    <div>
+      <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-primary hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        Hitung Estimasi
+      </button>
+    </div>
+
+  </form>
+  <div id="estimator-result" class="mt-4 text-center"></div>
+</div>
+
+<script>
+  const form = document.getElementById('estimator-form');
+  const resultDiv = document.getElementById('estimator-result');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault(); 
+    const formData = new FormData(form);
+    const pickup = formData.get('pickup');
+    const dropoff = formData.get('dropoff');
+    const truckType = formData.get('truck-type');
+
+    
+    resultDiv.innerHTML = `<p class="text-gray-500">Menghitung...</p>`;
+
+    setTimeout(() => {
+      console.log({
+        pickup,
+        dropoff,
+        truckType,
+      });
+
+      const randomPrice = (Math.random() * 200000 + 150000).toFixed(0);
+      const formattedPrice = new Intl.NumberFormat('id-ID').format(randomPrice);
+      resultDiv.innerHTML = `
+        <p class="text-gray-700">Estimasi Harga:</p>
+        <p class="text-2xl font-bold text-dark">Rp ${formattedPrice}</p>
+        <p class="text-xs text-gray-500 mt-1">Harga dapat bervariasi. Lanjutkan untuk penawaran akurat dari driver.</p>
+      `;
+    }, 1500);
+  });
+</script>

@@ -1,0 +1,73 @@
+---
+// src/components/FAQ.astro
+const faqs = [
+  {
+    question: "Bagaimana cara menghitung harga?",
+    answer: "Harga dihitung secara otomatis berdasarkan jarak tempuh, jenis truk yang dipilih, dan biaya dasar. Anda akan selalu melihat estimasi harga di awal sebelum melakukan pembayaran.",
+  },
+  {
+    question: "Apakah saya bisa menjadwalkan pengiriman untuk hari lain?",
+    answer: "Tentu saja. Saat membuat order, Anda bisa memilih tanggal dan waktu penjemputan yang sesuai dengan jadwal Anda, baik untuk hari ini maupun beberapa hari ke depan.",
+  },
+  {
+    question: "Apakah ada asuransi untuk barang saya?",
+    answer: "Ya, kami menyediakan opsi asuransi kargo untuk memberikan perlindungan ekstra bagi barang-barang berharga Anda selama dalam perjalanan. Opsi ini bisa Anda pilih saat proses pemesanan.",
+  },
+  {
+    question: "Metode pembayaran apa saja yang tersedia?",
+    answer: "Kami mendukung berbagai metode pembayaran populer, termasuk Virtual Account (VA), QRIS, dompet digital, dan transfer bank untuk kemudahan Anda.",
+  },
+  {
+    question: "Apa yang harus saya lakukan jika driver tidak datang?",
+    answer: "Jika terjadi kendala, Anda dapat langsung menghubungi driver melalui fitur chat/telepon di aplikasi. Jika tidak ada respons, tim support kami siap membantu 24/7 melalui hotline darurat.",
+  },
+];
+
+// JSON-LD Schema for SEO
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<section class="bg-white py-20 sm:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-dark sm:text-4xl">
+        Pertanyaan Umum
+      </h2>
+      <p class="mt-4 text-lg text-gray-700">
+        Tidak menemukan jawaban yang Anda cari? <a href="/kontak" class="font-medium text-secondary hover:text-secondary-hover">Hubungi kami</a>.
+      </p>
+    </div>
+    <div class="mt-12 max-w-3xl mx-auto">
+      <div class="space-y-4">
+        {faqs.map((faq, index) => (
+          <details class="group border-b pb-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-4 text-lg font-medium text-dark">
+              {faq.question}
+              <div class="text-secondary">
+                <svg class="h-6 w-6 transition-transform duration-300 group-open:-rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </summary>
+            <div class="text-gray-700 mt-2">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

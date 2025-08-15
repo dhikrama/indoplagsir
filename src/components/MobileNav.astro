@@ -1,0 +1,53 @@
+---
+// src/components/MobileNav.astro
+export interface Props {
+  navLinks: { href: string; text: string }[];
+}
+const { navLinks } = Astro.props;
+---
+<div class="relative">
+  <button id="menu-toggle" class="p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-secondary" aria-label="Buka menu">
+    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+    </svg>
+  </button>
+
+  <div id="mobile-menu" class="hidden absolute right-0 mt-2 w-64 origin-top-right bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+    <div class="py-1">
+      <div class="px-4 py-2 border-b">
+        <a href="/buat-order" class="block w-full text-center px-4 py-2 text-base font-medium text-white bg-primary hover:bg-primary-hover rounded-md">
+          Buat Order
+        </a>
+        <a href="/masuk" class="block w-full text-center mt-2 px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-100 rounded-md">
+          Masuk
+        </a>
+      </div>
+      <nav class="mt-2">
+        {navLinks.map(link => (
+          <a href={link.href} class="block px-4 py-2 text-base text-gray-700 hover:bg-gray-100">{link.text}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Astro Island: script ini hanya akan berjalan di sisi klien
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Menutup menu jika klik di luar area menu
+      document.addEventListener('click', (event) => {
+        if (!menuToggle.contains(event.target as Node) && !mobileMenu.contains(event.target as Node)) {
+          mobileMenu.classList.add('hidden');
+        }
+      });
+    }
+  });
+</script>
